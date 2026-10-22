@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata, Viewport } from 'next';
 
-import { IBM_Plex_Mono, Inter } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Newsreader } from 'next/font/google';
 
 import './globals.css';
 
@@ -18,9 +18,16 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: '--font-ibm-plex-mono',
 });
 
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-newsreader',
+});
+
 export const metadata: Metadata = {
-  title: 'Freddy Song',
-  description: 'Portfolio',
+  title: 'Freddy Song | Machine Learning Engineer',
+  description:
+    'Freddy Song is a machine learning engineer and AI researcher in Los Angeles. Explore his work, projects, and experience.',
   icons: {
     icon: '/favicon.ico',
   },
@@ -29,7 +36,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 interface RootLayoutProps {
@@ -44,7 +50,7 @@ export default function RootLayout({
       lang='en'
       data-theme='light'
       data-accent='terracotta'
-      className={`${inter.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${ibmPlexMono.variable} ${newsreader.variable}`}
     >
       <body>
         {children}

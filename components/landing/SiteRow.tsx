@@ -2,47 +2,42 @@ import Image from 'next/image';
 
 import styles from '@/components/sections/Landing.module.css';
 import { LOGO_SRC } from '@/data/landing';
-import type { ExperienceEntry } from '@/types/landing';
+import type { ExperienceEntry, LogoKey } from '@/types/landing';
+
+const DARK_MARK_LOGO: LogoKey = 'blnk';
 
 interface SiteRowProps {
   entry: ExperienceEntry;
 }
 
 export function SiteRow({ entry }: SiteRowProps): React.ReactElement {
-  const { role, logo, co, href, roleWraps = false } = entry;
-  const roleClassName = roleWraps
-    ? `${styles.role} ${styles.rolewrap}`
-    : styles.role;
-
-  const rowContent = (
-    <div className={styles.rowline}>
-      <div className={styles.row}>
-        <div className={roleClassName}>{role}</div>
-        <span className={styles.ic}>
-          <Image src={LOGO_SRC[logo]} alt='' width={30} height={30} />
-        </span>
-        <div className={styles.co}>
-          <span className={styles.coMain} data-text={co}>
-            {co}
-          </span>
-          {href ? <span className={styles.ext}>↗</span> : null}
-        </div>
-      </div>
-    </div>
-  );
-
-  if (!href) {
-    return <div className={styles.item}>{rowContent}</div>;
-  }
+  const { role, logo, co, href, summary }: ExperienceEntry = entry;
+  const isDarkMark: boolean = logo === DARK_MARK_LOGO;
 
   return (
-    <a
-      className={`${styles.item} ${styles.link}`}
-      href={href}
-      target='_blank'
-      rel='noopener noreferrer'
-    >
-      {rowContent}
-    </a>
+    <article className={styles.workItem} data-work-role>
+      <span
+        className={
+          isDarkMark
+            ? `${styles.workMark} ${styles.workMarkDark}`
+            : styles.workMark
+        }
+      >
+        <Image src={LOGO_SRC[logo]} alt='' width={40} height={40} />
+      </span>
+      <div className={styles.workText}>
+        <h3 className={styles.workCompany}>
+          {href ? (
+            <a href={href} target='_blank' rel='noopener noreferrer'>
+              {co} <span aria-hidden='true'>↗</span>
+            </a>
+          ) : (
+            co
+          )}
+        </h3>
+        <p className={styles.workRole}>{role}</p>
+        {summary ? <p className={styles.workSummary}>{summary}</p> : null}
+      </div>
+    </article>
   );
 }

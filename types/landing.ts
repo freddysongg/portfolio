@@ -12,14 +12,13 @@ export interface ExperienceEntry {
   logo: LogoKey;
   co: string;
   href?: string;
-  roleWraps?: boolean;
+  summary?: string;
 }
 
 export interface ProjectEntry {
-  role: string;
   name: string;
   href: string;
-  bullets: readonly string[];
+  summary: string;
 }
 
 export type ContactKind = 'email' | 'linkedin' | 'github' | 'resume';

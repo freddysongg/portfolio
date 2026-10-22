@@ -1,8 +1,12 @@
-html,
-body {
+html:has([data-portfolio-home]),
+body:has([data-portfolio-home]) {
   height: auto;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background: #0b0b0c;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: #faf9f8;
   cursor: auto;
+}
+
+html:has([data-portfolio-home]) {
+  overscroll-behavior: none;
 }

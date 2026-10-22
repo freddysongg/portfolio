@@ -1,47 +1,55 @@
-import { AsciiArt } from '@/components/landing/AsciiArt';
-import { ContactLinks } from '@/components/landing/ContactLinks';
+import { ElasticFooter } from '@/components/landing/ElasticFooter';
 import { ExperienceSection } from '@/components/landing/ExperienceSection';
-import { ProjectRow } from '@/components/landing/ProjectRow';
+import { ScrollHero } from '@/components/landing/ScrollHero';
+import { ScrollStage } from '@/components/landing/ScrollStage';
 import styles from '@/components/sections/Landing.module.css';
 import {
+  ABOUT_PARAGRAPHS,
   CURRENTLY,
-  LANDING_NAME,
   PREVIOUSLY,
-  PROJECTS,
   SECTION_HEADINGS,
 } from '@/data/landing';
 
 import '@/components/sections/landing-globals.css';
 
-export function Landing(): React.ReactElement {
+function WorkSection(): React.ReactElement {
   return (
-    <div className={styles.wrap}>
-      <div className={styles.page}>
-        <div className={styles.grid}>
-          <div>
-            <h1 className={styles.name}>{LANDING_NAME}</h1>
-            <hr className={styles.rule} />
-            <ExperienceSection
-              heading={SECTION_HEADINGS.currently}
-              entries={CURRENTLY}
-            />
-            <ExperienceSection
-              heading={SECTION_HEADINGS.previously}
-              entries={PREVIOUSLY}
-            />
-            <section className={styles.section}>
-              <h2 className={styles.h}>{SECTION_HEADINGS.projects}</h2>
-              <div className={styles.rows}>
-                {PROJECTS.map(project => (
-                  <ProjectRow key={project.name} project={project} />
-                ))}
-              </div>
-            </section>
-            <ContactLinks />
-          </div>
-          <AsciiArt />
+    <section className={styles.workSection} id='work'>
+      <h2 className={styles.sectionTitle}>{SECTION_HEADINGS.work}</h2>
+      <ExperienceSection entries={[...CURRENTLY, ...PREVIOUSLY]} />
+    </section>
+  );
+}
+
+function AboutSection(): React.ReactElement {
+  return (
+    <section className={styles.aboutSection} id='about'>
+      <div className={styles.aboutInner}>
+        <h2 className={styles.aboutTitle}>Hey there,</h2>
+        <div className={styles.aboutBody}>
+          {ABOUT_PARAGRAPHS.map(
+            (paragraph: string): React.ReactElement => (
+              <p key={paragraph}>{paragraph}</p>
+            )
+          )}
         </div>
       </div>
+    </section>
+  );
+}
+
+export function Landing(): React.ReactElement {
+  return (
+    <div className={styles.wrap} data-portfolio-home>
+      <ScrollHero />
+      <main>
+        <div className={styles.main}>
+          <WorkSection />
+        </div>
+        <ScrollStage />
+        <AboutSection />
+      </main>
+      <ElasticFooter />
     </div>
   );
 }

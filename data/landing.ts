@@ -8,10 +8,21 @@ import { PERSONAL_INFO } from '@/utils/constants';
 
 export const LANDING_NAME = 'Freddy Song';
 
+export const LANDING_INTRO: string =
+  'Machine learning engineer based out of Los Angeles, California.';
+
+export const ABOUT_PARAGRAPHS: readonly string[] = [
+  'I work across machine learning, software engineering, and research. My current projects and interests lie in quantitative trading and computational biology research.',
+  'I’m currently pursuing a master’s in Computer Science at the University of Southern California.',
+];
+
 export const SECTION_HEADINGS = {
+  work: 'Work',
   currently: 'currently',
   previously: 'previously',
-  projects: 'projects',
+  education: 'Education',
+  projects: 'Projects',
+  about: 'About',
 } as const;
 
 export const LOGO_SRC: Record<LogoKey, string> = {
@@ -26,86 +37,95 @@ export const LOGO_SRC: Record<LogoKey, string> = {
 
 export const CURRENTLY: readonly ExperienceEntry[] = [
   {
-    role: 'ml engineer',
+    role: 'Machine Learning Engineer',
     logo: 'adobe',
     co: 'Adobe',
-    href: 'http://adobe.com/',
+    href: 'https://www.adobe.com/',
+    summary: 'Building machine learning systems at Adobe.',
   },
   {
-    role: 'ai research',
+    role: 'AI Researcher',
     logo: 'usc',
     co: 'USC FORTIS Lab',
     href: 'https://viterbi-web.usc.edu/~yzhao010/lab.html',
-  },
-  {
-    role: 'computer science, masters',
-    logo: 'usc',
-    co: 'University of Southern California',
-    href: 'https://usc.edu/',
-    roleWraps: true,
+    summary:
+      'Researching security vulnerabilities in retrieval-augmented generation, including preference manipulation and retrieval poisoning.',
   },
 ];
 
 export const PREVIOUSLY: readonly ExperienceEntry[] = [
   {
-    role: 'software engineer',
+    role: 'Software Engineer',
     logo: 'guitarcenter',
     co: 'Guitar Center',
-    href: 'https://korena.com/',
+    href: 'https://www.guitarcenter.com/',
+    summary:
+      'Built AI platforms, multi-agent orchestration, and retrieval systems for internal teams.',
   },
   {
-    role: 'software engineer',
+    role: 'Software Engineer',
     logo: 'marqui',
     co: 'Marqui Labs, NASA',
     href: 'https://marquilabs.com/',
+    summary:
+      'Developed NASA Ames web platforms and research tools for finding and analyzing publications.',
   },
   {
-    role: 'deep learning',
+    role: 'Deep Learning Researcher',
     logo: 'usc',
     co: 'USC ACE Lab',
     href: 'https://sites.usc.edu/jzhang/research/',
+    summary:
+      'Explored deep learning and geospatial data for air-quality prediction.',
   },
-  { role: 'software engineer', logo: 'blnk', co: 'BLNK' },
-  { role: 'software engineer', logo: 'stealth', co: 'Stealth Startup' },
   {
-    role: 'computer science, undergraduate',
+    role: 'Software Engineer',
+    logo: 'blnk',
+    co: 'BLNK',
+    summary: 'Developed e-commerce search systems and backend integrations.',
+  },
+  {
+    role: 'Software Engineer',
+    logo: 'stealth',
+    co: 'Stealth Startup',
+    summary:
+      'Built a contextual AI chatbot with real-time streaming responses.',
+  },
+];
+
+export const EDUCATION: readonly ExperienceEntry[] = [
+  {
+    role: 'Master’s in Computer Science',
+    logo: 'usc',
+    co: 'University of Southern California',
+    href: 'https://usc.edu/',
+  },
+  {
+    role: 'Undergraduate Computer Science',
     logo: 'ucr',
     co: 'University of California, Riverside',
     href: 'https://www.ucr.edu/',
-    roleWraps: true,
   },
 ];
 
 export const PROJECTS: readonly ProjectEntry[] = [
   {
-    role: 'generative ai',
     name: 'PHiLIP',
     href: 'https://github.com/freddysongg/PHiLIP-Frontend',
-    bullets: [
-      'Diffusion-based personalized image generation with PixArt and ControlNet.',
-      'High-quality upscaling with human-in-loop refinement.',
-      'AMD ROCm accelerated inference.',
-    ],
+    summary:
+      'Personalized image generation with diffusion models, style variation, and high-quality upscaling.',
   },
   {
-    role: 'fullstack + ml',
     name: 'cafeXpress',
     href: 'https://github.com/freddysongg/cafeXpress',
-    bullets: [
-      'Semantic search fused with PostGIS geospatial filtering.',
-      'Review sentiment analysis feeding recommendations.',
-      'Redis-cached hybrid ranking.',
-    ],
+    summary:
+      'Cafe discovery built around semantic search, location, and review sentiment.',
   },
   {
-    role: 'computer vision',
     name: 'MafWays',
     href: 'https://github.com/freddysongg/MafWays',
-    bullets: [
-      'CNN recognition of handwritten mathematical symbols.',
-      'TensorFlow / Keras computer-vision pipeline.',
-      'Accessibility-focused equation interpretation.',
-    ],
+    summary:
+      'Handwritten math recognition and interpretation for education and accessibility.',
   },
 ];
 
