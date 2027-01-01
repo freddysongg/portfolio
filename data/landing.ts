@@ -145,12 +145,6 @@ export const PROJECTS: readonly ProjectEntry[] = [
     summary:
       'A study of how selecting similar examples affects in-context learning on paraphrase classification.',
   },
-  {
-    name: 'cafeXpress',
-    href: 'https://github.com/freddysongg/cafeXpress',
-    summary:
-      'Cafe discovery built around semantic search, location, and review sentiment.',
-  },
 ];
 
 const { email, linkedin, github, resumeLink } = PERSONAL_INFO;

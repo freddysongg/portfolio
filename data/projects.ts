@@ -24,24 +24,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: '2',
-    title: 'cafeXpress - Hybrid Recommendation Engine',
-    description:
-      'A smart cafe discovery platform that recommends coffee shops based on user preferences, location, and sentiment analysis of reviews using semantic search and geospatial filtering.',
-    category: 'Fullstack + AI/ML',
-    tags: [
-      'TypeScript',
-      'PostgreSQL',
-      'PostGIS',
-      'Redis',
-      'Semantic Search',
-      'Embeddings',
-    ],
-    image: '/images/cafexpress.png?height=400&width=600',
-    github: 'https://github.com/freddysongg/cafeXpress',
-    featured: true,
-  },
-  {
     id: '3',
     title: 'MafWays - Mathematical Symbol Recognition',
     description:
