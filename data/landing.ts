@@ -110,22 +110,46 @@ export const EDUCATION: readonly ExperienceEntry[] = [
 
 export const PROJECTS: readonly ProjectEntry[] = [
   {
-    name: 'PHiLIP',
-    href: 'https://github.com/freddysongg/PHiLIP-Frontend',
+    name: 'LLM Serving',
+    href: 'https://github.com/freddysongg/llm-serving',
     summary:
-      'Personalized image generation with diffusion models, style variation, and high-quality upscaling.',
+      'Benchmarking LLM serving latency, throughput, and cost across GPUs, model formats, and routing policies.',
+  },
+  {
+    name: 'Multitask Ad Ranking',
+    href: 'https://github.com/freddysongg/ad-multitask-ranking',
+    summary:
+      'An offline study of multitask models for ranking ads by predicted clicks and conversions.',
+  },
+  {
+    name: 'PHiLIP',
+    href: 'https://github.com/freddysongg/PHiLIP',
+    summary:
+      'A human-in-the-loop image generation prototype built with PixArt.',
+  },
+  {
+    name: 'cognate',
+    href: 'https://github.com/freddysongg/cognate',
+    summary:
+      'Evaluating simple baselines for T-cell receptor and peptide–MHC binding prediction.',
+  },
+  {
+    name: 'MafWays',
+    href: 'https://github.com/freddysongg/MafWays',
+    summary:
+      'A handwritten math symbol recognition project built with a convolutional neural network.',
+  },
+  {
+    name: 'ICL Demonstrations',
+    href: 'https://github.com/freddysongg/icl-demonstrations',
+    summary:
+      'A study of how selecting similar examples affects in-context learning on paraphrase classification.',
   },
   {
     name: 'cafeXpress',
     href: 'https://github.com/freddysongg/cafeXpress',
     summary:
       'Cafe discovery built around semantic search, location, and review sentiment.',
-  },
-  {
-    name: 'MafWays',
-    href: 'https://github.com/freddysongg/MafWays',
-    summary:
-      'Handwritten math recognition and interpretation for education and accessibility.',
   },
 ];
 
